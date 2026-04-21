@@ -1,0 +1,1677 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Math Cheat Sheet</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <script>
+    MathJax = {
+        tex: {
+            inlineMath: [['$', '$'], ['\\(', '\\)']],
+            displayMath: [['$$', '$$'], ['\\[', '\\]']],
+            processEscapes: true
+        },
+        svg: { fontCache: 'global' }
+    };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        :root {
+            --bg: #050505;
+            --bg-secondary: #0D0D0D;
+            --card-bg: rgba(255,255,255,0.02);
+            --card-border: rgba(255,255,255,0.04);
+            --text-primary: #FFFFFF;
+            --text-secondary: rgba(255,255,255,0.4);
+            --border-light: rgba(255,255,255,0.06);
+            --shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+            --radius: 16px;
+            --radius-sm: 12px;
+            --safe-bottom: 80px;
+            --accent: #7b39fc;
+            --green: #87FB89;
+        }
+        
+        .light-mode {
+            --bg: #FAFAFA;
+            --bg-secondary: #F5F5F5;
+            --card-bg: #FFFFFF;
+            --card-border: #EAEAEA;
+            --text-primary: #000000;
+            --text-secondary: #888888;
+            --border-light: #EAEAEA;
+            --shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+        }
+        
+        .dark {
+            --bg: #050505;
+            --bg-secondary: #0D0D0D;
+            --card-bg: rgba(255,255,255,0.02);
+            --card-border: rgba(255,255,255,0.04);
+            --text-primary: #FFFFFF;
+            --text-secondary: rgba(255,255,255,0.4);
+            --border-light: rgba(255,255,255,0.06);
+            --shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text-primary);
+            line-height: 1.5;
+            min-height: 100vh;
+            min-height: 100dvh;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+            padding-bottom: var(--safe-bottom);
+        }
+        
+        .page { display: none; padding: 20px 20px 100px; }
+        .page.active { display: block; }
+        
+        .home-bg {
+            position: relative;
+            overflow: hidden;
+        }
+        .home-bg::before {
+            content: '';
+            position: absolute;
+            top: -100px;
+            left: -100px;
+            width: 300px;
+            height: 300px;
+            background: rgba(123,57,252,0.12);
+            filter: blur(80px);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+        .home-bg::after {
+            content: '';
+            position: absolute;
+            bottom: 100px;
+            right: -80px;
+            width: 250px;
+            height: 250px;
+            background: rgba(135,251,137,0.06);
+            filter: blur(80px);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+        
+        .hero {
+            text-align: left;
+            padding: 40px 0 32px;
+            position: relative;
+            z-index: 1;
+        }
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 6px 12px;
+            border-radius: 9999px;
+            font-size: 12px;
+            color: rgba(255,255,255,0.7);
+            margin-bottom: 16px;
+        }
+        .hero h1 {
+            font-size: 62px;
+            font-weight: 800;
+            letter-spacing: -1.5px;
+            line-height: 1;
+            margin-bottom: 10px;
+            color: var(--text-primary);
+        }
+        .hero h1 .accent {
+            background: linear-gradient(135deg, #FFFFFF 0%, #7b39fc 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .hero p {
+            font-size: 15px;
+            color: rgba(255,255,255,0.5);
+            font-weight: 400;
+            max-width: 380px;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+        .hero-cta {
+            display: block;
+            width: 100%;
+            background: #7b39fc;
+            border-radius: 14px;
+            padding: 14px 24px;
+            font-size: 14px;
+            font-weight: 600;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all 0.15s ease;
+            box-shadow: 0 4px 20px rgba(123,57,252,0.25);
+            text-align: center;
+        }
+        .hero-cta:active { transform: scale(0.98); }
+        
+        .hero-divider {
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+            margin: 24px 0;
+        }
+        
+        .topic-card {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(255,255,255,0.04);
+            border-radius: 14px;
+            padding: 14px 16px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+            position: relative;
+            z-index: 1;
+        }
+        .dark .topic-card {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(255,255,255,0.04);
+        }
+        .topic-card:hover { background: rgba(255,255,255,0.04); }
+        .dark .topic-card:hover { background: rgba(255,255,255,0.04); }
+        .topic-card:active { transform: scale(0.99); }
+        .topic-icon {
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            border-radius: 10px;
+        }
+        .topic-icon svg {
+            width: 20px;
+            height: 20px;
+            stroke-width: 1.8;
+        }
+        .topic-info { flex: 1; min-width: 0; }
+        .topic-info h3 { font-size: 15px; font-weight: 600; margin-bottom: 1px; }
+        .topic-info p { font-size: 12px; color: rgba(255,255,255,0.4); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .topic-badge {
+            padding: 5px 10px;
+            border-radius: 9999px;
+            font-size: 11px;
+            font-weight: 500;
+            flex-shrink: 0;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.06);
+            color: rgba(255,255,255,0.5);
+        }
+        .topic-badge.complete {
+            background: rgba(135,251,137,0.08);
+            border-color: rgba(135,251,137,0.15);
+            color: #87FB89;
+        }
+        .topic-badge.partial {
+            background: rgba(123,57,252,0.08);
+            border-color: rgba(123,57,252,0.15);
+            color: #a78bfa;
+        }
+        
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+            margin-top: 24px;
+            position: relative;
+            z-index: 1;
+        }
+        .section-title { font-size: 11px; font-weight: 600; color: rgba(255,255,255,0.3); text-transform: uppercase; letter-spacing: 1.5px; }
+        .section-action {
+            font-size: 12px;
+            color: rgba(255,255,255,0.7);
+            cursor: pointer;
+            font-weight: 500;
+            padding: 6px 12px;
+            border-radius: 9999px;
+            transition: all 0.15s ease;
+        }
+        .section-action:active { transform: scale(0.97); }
+        
+        .flashcard {
+            perspective: 1000px;
+            height: 260px;
+            cursor: pointer;
+            user-select: none;
+        }
+        .flashcard-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+        .flashcard.flipped .flashcard-inner { transform: rotateY(180deg); }
+        .flashcard-front, .flashcard-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            text-align: center;
+        }
+        .flashcard-front {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(255,255,255,0.04);
+        }
+        .flashcard-back {
+            background: #7b39fc;
+            transform: rotateY(180deg);
+            color: white;
+        }
+        .dark .flashcard-front {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(255,255,255,0.04);
+        }
+        .flashcard-term { font-size: 20px; font-weight: 600; margin-bottom: 6px; }
+        .flashcard-hint { font-size: 12px; color: rgba(255,255,255,0.3); }
+        .flashcard-answer { font-size: 17px; line-height: 1.5; }
+        
+        .flashcard-nav {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 16px;
+        }
+        .flashcard-btn {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+        .flashcard-btn:active { transform: scale(0.95); }
+        .flashcard-btn.success { color: #87FB89; }
+        .flashcard-btn.fail { color: rgba(255,255,255,0.3); }
+        
+        .card-counter {
+            text-align: center;
+            font-size: 13px;
+            color: rgba(255,255,255,0.4);
+            margin-top: 10px;
+        }
+        .progress-dots {
+            display: flex;
+            justify-content: center;
+            gap: 5px;
+            margin-top: 6px;
+        }
+        .progress-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.08);
+            transition: all 0.15s ease;
+        }
+        .progress-dot.current { background: #7b39fc; width: 20px; border-radius: 4px; }
+        .progress-dot.done { background: #87FB89; }
+        
+        .quiz-option {
+            background: transparent;
+            border: none;
+            border-radius: 12px;
+            padding: 14px 16px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            font-family: inherit;
+            text-align: left;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 10px;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+            color: #FFFFFF;
+            width: 100%;
+        }
+        .dark .quiz-option {
+            background: transparent;
+            border: none;
+        }
+        .quiz-option:hover { background: rgba(255,255,255,0.03); }
+        .dark .quiz-option:hover { background: rgba(255,255,255,0.03); }
+        .quiz-option.selected { background: rgba(123,57,252,0.1); border: 1px solid rgba(123,57,252,0.3); }
+        .quiz-option.correct { 
+            background: rgba(135,251,137,0.12);
+            border: 1px solid rgba(135,251,137,0.3);
+            box-shadow: 0 0 20px rgba(135,251,137,0.15);
+        }
+        .quiz-option.wrong { 
+            background: rgba(255,59,48,0.12);
+            border: 1px solid rgba(255,59,48,0.3);
+        }
+        .quiz-option.show-correct {
+            background: rgba(135,251,137,0.12);
+            border: 1px solid rgba(135,251,137,0.3);
+            box-shadow: 0 0 20px rgba(135,251,137,0.15);
+        }
+        .option-letter {
+            width: 26px;
+            height: 26px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 12px;
+            flex-shrink: 0;
+            color: rgba(255,255,255,0.6);
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.06);
+        }
+        .quiz-option.correct .option-letter { 
+            background: #87FB89;
+            color: #050505;
+            border-color: #87FB89;
+            box-shadow: 0 0 12px rgba(135,251,137,0.4);
+        }
+        .quiz-option.wrong .option-letter { 
+            background: #FF3B30;
+            color: #FFFFFF;
+            border-color: #FF3B30;
+        }
+        .quiz-option.show-correct .option-letter { 
+            background: #87FB89;
+            color: #050505;
+            border-color: #87FB89;
+            box-shadow: 0 0 12px rgba(135,251,137,0.4);
+        }
+        
+        .quiz-progress {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+        .quiz-progress span { font-size: 13px; color: rgba(255,255,255,0.4); }
+        
+        .quiz-btn {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all 0.15s ease;
+            margin-top: 14px;
+        }
+        .quiz-btn.primary {
+            background: #7b39fc;
+            color: #FFF;
+        }
+        .dark .quiz-btn.primary {
+            background: #7b39fc;
+            color: #FFF;
+        }
+        .quiz-btn.primary:disabled { opacity: 0.5; cursor: not-allowed; }
+        .quiz-btn.secondary { 
+            color: #FFFFFF;
+        }
+        
+        .score-circle {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            margin: 0 auto 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            font-weight: 700;
+        }
+        .score-circle.excellent { background: #7b39fc; color: #FFF; }
+        .score-circle.good { background: rgba(255,255,255,0.04); color: #FFFFFF; border: 1px solid rgba(255,255,255,0.08); }
+        .score-circle.bad { background: rgba(255,255,255,0.02); color: rgba(255,255,255,0.5); border: 1px solid rgba(255,255,255,0.06); }
+        .score-circle small { font-size: 13px; font-weight: 500; opacity: 0.7; }
+        
+        .theme-toggle {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 16px;
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(255,255,255,0.04);
+            border-radius: 14px;
+            margin-bottom: 10px;
+            cursor: pointer;
+        }
+        .dark .theme-toggle {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(255,255,255,0.04);
+        }
+        .toggle-switch {
+            width: 40px;
+            height: 22px;
+            border-radius: 11px;
+            position: relative;
+            cursor: pointer;
+            transition: background 0.15s ease;
+        }
+        .toggle-switch::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            padding: 0.8px;
+            background: linear-gradient(180deg,
+                rgba(255,255,255,0.25) 0%,
+                rgba(255,255,255,0.08) 50%,
+                rgba(255,255,255,0.15) 100%);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+        }
+        .dark .toggle-switch { background: rgba(255,255,255,0.08); }
+        .toggle-switch.active { background: #7b39fc; }
+        .toggle-switch::after {
+            content: '';
+            position: absolute;
+            width: 18px;
+            height: 18px;
+            background: #FFFFFF;
+            border-radius: 50%;
+            top: 2px;
+            left: 2px;
+            transition: transform 0.15s ease;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+        .toggle-switch.active::after { transform: translateX(18px); }
+        
+        .bottom-nav {
+            position: fixed;
+            bottom: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 24px);
+            max-width: 400px;
+            background: rgba(30,30,30,0.5);
+            backdrop-filter: blur(50px) saturate(180%);
+            -webkit-backdrop-filter: blur(50px) saturate(180%);
+            border-radius: 24px;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            padding: 6px 6px;
+            z-index: 1000;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+            border: 1px solid rgba(255,255,255,0.08);
+        }
+        .dark .bottom-nav {
+            background: rgba(30,30,30,0.5);
+            border: 1px solid rgba(255,255,255,0.08);
+        }
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3px;
+            cursor: pointer;
+            padding: 8px 14px;
+            transition: all 0.15s ease;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+            border-radius: 16px;
+        }
+        .nav-item:active { transform: scale(0.95); }
+        .nav-item.active {
+            background: rgba(255,255,255,0.06);
+        }
+        .nav-item svg {
+            width: 22px;
+            height: 22px;
+            stroke-width: 1.5;
+            color: rgba(255,255,255,0.35);
+            transition: color 0.15s ease;
+        }
+        .nav-item.active svg { color: #FFFFFF; }
+        .dark .nav-item.active svg { color: #FFFFFF; }
+        .nav-item span {
+            font-size: 10px;
+            font-weight: 500;
+            color: rgba(255,255,255,0.35);
+            transition: color 0.15s ease;
+        }
+        .nav-item.active span { color: #FFFFFF; }
+        .dark .nav-item.active span { color: #FFFFFF; }
+        
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.85);
+            display: none;
+            align-items: flex-end;
+            justify-content: center;
+            z-index: 2000;
+            padding: 12px;
+        }
+        .modal.active { display: flex; }
+        .modal-content {
+            background: #0A0A0A;
+            border-radius: 20px 20px 0 0;
+            width: 100%;
+            max-width: 500px;
+            max-height: 85vh;
+            overflow-y: auto;
+            padding: 20px;
+            padding-bottom: 36px;
+        }
+        .dark .modal-content {
+            background: #0A0A0A;
+        }
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+        .modal-title { font-size: 17px; font-weight: 600; }
+        .modal-close {
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(255,255,255,0.06);
+            color: rgba(255,255,255,0.6);
+            font-size: 14px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .def-item {
+            padding: 14px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+        .dark .def-item { border-bottom-color: rgba(255,255,255,0.05); }
+        .def-item:last-child { border-bottom: none; }
+        .def-name { font-weight: 600; color: #FFFFFF; margin-bottom: 6px; font-size: 13px; }
+        .def-text { font-size: 13px; color: rgba(255,255,255,0.5); line-height: 1.5; }
+        .def-text mjx-container { color: #FFFFFF !important; }
+        .def-text mjx-container svg { fill: #FFFFFF !important; stroke: #FFFFFF !important; }
+        
+        .formula-item {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(255,255,255,0.04);
+            border-radius: 12px;
+            padding: 14px;
+            margin-bottom: 10px;
+        }
+        .formula-label { font-weight: 500; font-size: 11px; color: rgba(255,255,255,0.4); margin-bottom: 8px; }
+        .formula-body { font-size: 15px; overflow-x: auto; color: #FFFFFF; }
+        .formula-body mjx-container { color: #FFFFFF !important; }
+        
+        .back-btn {
+            background: none;
+            border: none;
+            color: rgba(255,255,255,0.7);
+            font-size: 14px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            padding: 6px 0;
+            font-family: inherit;
+            font-weight: 500;
+        }
+        .dark .back-btn { color: rgba(255,255,255,0.7); }
+        .back-btn svg { width: 10px; height: 16px; }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-in { animation: fadeIn 0.35s ease forwards; opacity: 0; }
+        
+        .hidden { display: none !important; }
+        
+        .liquid-glass-btn {
+            background: rgba(255,255,255,0.03);
+            background-blend-mode: luminosity;
+            backdrop-filter: blur(20px) saturate(150%);
+            -webkit-backdrop-filter: blur(20px) saturate(150%);
+            border: none;
+            box-shadow:
+                inset 0 0.5px 0.5px rgba(255,255,255,0.2),
+                inset 0 -0.3px 0.3px rgba(255,255,255,0.05),
+                0 4px 16px rgba(0,0,0,0.15);
+            position: relative;
+            overflow: hidden;
+        }
+        .liquid-glass-btn::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            padding: 0.8px;
+            background: linear-gradient(180deg,
+                rgba(255,255,255,0.35) 0%,
+                rgba(255,255,255,0.1) 20%,
+                rgba(255,255,255,0.02) 50%,
+                rgba(255,255,255,0.08) 80%,
+                rgba(255,255,255,0.25) 100%);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+        }
+        .liquid-glass-btn::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 15%;
+            right: 15%;
+            height: 0.5px;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            pointer-events: none;
+        }
+        
+        .nav-item.active {
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(20px) saturate(150%);
+            -webkit-backdrop-filter: blur(20px) saturate(150%);
+            border: 1px solid rgba(255,255,255,0.1);
+            box-shadow: inset 0 0.5px 0.5px rgba(255,255,255,0.15), 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .light-mode .liquid-glass-btn {
+            background: rgba(0,0,0,0.02);
+            box-shadow: inset 0 0.5px 0.5px rgba(0,0,0,0.06), 0 4px 12px rgba(0,0,0,0.05);
+        }
+        .light-mode .liquid-glass-btn::before {
+            background: linear-gradient(180deg,
+                rgba(0,0,0,0.12) 0%,
+                rgba(0,0,0,0.04) 20%,
+                rgba(0,0,0,0.01) 50%,
+                rgba(0,0,0,0.03) 80%,
+                rgba(0,0,0,0.08) 100%);
+        }
+        .light-mode .liquid-glass-btn::after {
+            background: linear-gradient(90deg, transparent, rgba(0,0,0,0.08), transparent);
+        }
+        .light-mode .nav-item.active {
+            background: rgba(0,0,0,0.03);
+            border-color: rgba(0,0,0,0.08);
+            box-shadow: inset 0 0.5px 0.5px rgba(255,255,255,0.5), 0 4px 12px rgba(0,0,0,0.06);
+        }
+        
+        .search-bar {
+            position: relative;
+            margin-bottom: 14px;
+            z-index: 1;
+        }
+        .search-bar input {
+            width: 100%;
+            padding: 10px 14px 10px 40px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-family: inherit;
+            outline: none;
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(255,255,255,0.04);
+            color: #FFFFFF;
+            transition: all 0.15s ease;
+        }
+        .search-bar input::placeholder { color: rgba(255,255,255,0.3); }
+        .search-bar input:focus {
+            border-color: rgba(123,57,252,0.3);
+            background: rgba(255,255,255,0.03);
+        }
+        .search-bar .search-icon {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            pointer-events: none;
+            color: rgba(255,255,255,0.35);
+        }
+        
+        .light-mode .hero h1 { color: #000000; }
+        .light-mode .hero h1 .accent {
+            background: linear-gradient(135deg, #000000 0%, #7b39fc 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+        }
+        .light-mode .hero p { color: rgba(0,0,0,0.5); }
+        .light-mode .hero-badge { color: rgba(0,0,0,0.6); }
+        .light-mode .section-title { color: rgba(0,0,0,0.3); }
+        .light-mode .section-action { color: rgba(0,0,0,0.6); background: rgba(0,0,0,0.02); border-color: rgba(0,0,0,0.06); }
+        .light-mode .topic-info h3 { color: #000000; }
+        .light-mode .topic-info p { color: rgba(0,0,0,0.4); }
+        .light-mode .topic-card { background: rgba(0,0,0,0.02); border-color: rgba(0,0,0,0.04); }
+        .light-mode .topic-card:hover { background: rgba(0,0,0,0.04); }
+        .light-mode .topic-badge { color: rgba(0,0,0,0.5); background: rgba(0,0,0,0.02); border-color: rgba(0,0,0,0.05); }
+        .light-mode .topic-badge.complete { background: rgba(52,199,89,0.08); border-color: rgba(52,199,89,0.15); color: #34C759; }
+        .light-mode .topic-badge.partial { background: rgba(123,57,252,0.06); border-color: rgba(123,57,252,0.12); color: #7b39fc; }
+        .light-mode .quiz-option { color: #000000; background: transparent; border: none; }
+        .light-mode .quiz-option:hover { background: rgba(0,0,0,0.03); }
+        .light-mode .option-letter { color: rgba(0,0,0,0.6); background: rgba(0,0,0,0.03); border-color: rgba(0,0,0,0.06); }
+        .light-mode .quiz-option.correct .option-letter { background: #34C759; color: #fff; }
+        .light-mode .quiz-option.wrong .option-letter { background: #FF3B30; color: #fff; }
+        .light-mode .quiz-option.show-correct .option-letter { background: #34C759; color: #fff; }
+        .light-mode .quiz-progress span { color: rgba(0,0,0,0.4); }
+        .light-mode .quiz-btn.secondary { color: #000000; background: rgba(0,0,0,0.02); border-color: rgba(0,0,0,0.06); }
+        .light-mode .score-circle.good { background: rgba(0,0,0,0.03); color: #000000; border-color: rgba(0,0,0,0.06); }
+        .light-mode .score-circle.bad { background: rgba(0,0,0,0.02); color: rgba(0,0,0,0.4); border-color: rgba(0,0,0,0.05); }
+        .light-mode .back-btn { color: rgba(0,0,0,0.7); }
+        .light-mode .def-name { color: #000000; }
+        .light-mode .def-text { color: rgba(0,0,0,0.5); }
+        .light-mode .formula-label { color: rgba(0,0,0,0.4); }
+        .light-mode .formula-body { color: #000000; }
+        .light-mode .modal-content { background: #FAFAFA; }
+        .light-mode .modal-close { background: rgba(0,0,0,0.06); color: rgba(0,0,0,0.5); }
+        .light-mode .def-item { border-bottom-color: rgba(0,0,0,0.05); }
+        .light-mode .formula-item { background: rgba(0,0,0,0.02); border-color: rgba(0,0,0,0.04); }
+        .light-mode .theme-toggle { background: rgba(0,0,0,0.02); border-color: rgba(0,0,0,0.04); }
+        .light-mode .toggle-switch { background: rgba(0,0,0,0.08); }
+        .light-mode .toggle-switch::after { background: #fff; }
+        .light-mode .nav-item svg { color: rgba(0,0,0,0.35); }
+        .light-mode .nav-item.active svg { color: #000000; }
+        .light-mode .nav-item span { color: rgba(0,0,0,0.35); }
+        .light-mode .nav-item.active span { color: #000000; }
+        .light-mode .nav-item.active { background: rgba(0,0,0,0.05); }
+        .light-mode .flashcard-front { background: rgba(0,0,0,0.02); border-color: rgba(0,0,0,0.04); }
+        .light-mode .flashcard-hint { color: rgba(0,0,0,0.3); }
+        .light-mode .flashcard-btn { color: rgba(0,0,0,0.3); }
+        .light-mode .progress-dot { background: rgba(0,0,0,0.06); }
+        .light-mode .bottom-nav { background: rgba(250,250,250,0.7); border-color: rgba(0,0,0,0.06); }
+        .light-mode .home-bg::before { background: rgba(123,57,252,0.05); }
+        .light-mode .home-bg::after { background: rgba(52,199,89,0.03); }
+        .light-mode .search-bar input { background: rgba(0,0,0,0.02); border-color: rgba(0,0,0,0.04); color: #000000; }
+        .light-mode .search-bar input::placeholder { color: rgba(0,0,0,0.3); }
+        .light-mode .search-bar .search-icon { color: rgba(0,0,0,0.35); }
+    </style>
+</head>
+<body>
+
+<div id="homePage" class="page active home-bg">
+    <div class="hero animate-in">
+        <div class="hero-badge animate-in liquid-glass-btn" style="animation-delay: 0.08s"><i data-lucide="book-open" style="width:13px;height:13px;display:inline;vertical-align:middle;margin-right:5px"></i>Подготовка к зачёту</div>
+        <h1 class="animate-in" style="animation-delay: 0.12s">Math<br><span class="accent">Cheat Sheet</span></h1>
+        <p class="animate-in" style="animation-delay: 0.16s">Формулы, определения и тесты по высшей математике</p>
+        <button class="hero-cta animate-in" style="animation-delay: 0.2s" onclick="startMarathon()">Начать марафон</button>
+    </div>
+    
+    <div class="hero-divider"></div>
+    
+    <div class="section-header">
+        <span class="section-title">Темы</span>
+        <span class="section-action liquid-glass-btn" onclick="startMarathon()">Марафон</span>
+    </div>
+    <div id="topicCards"></div>
+</div>
+
+<div id="topicsPage" class="page">
+    <button class="back-btn" onclick="showPage('home')">
+        <svg viewBox="0 0 12 20" fill="none"><path d="M10 2L2 10L10 18" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Назад
+    </button>
+    <h2 class="section-title" style="margin-top: 12px;">Все темы</h2>
+    <div class="search-bar" style="margin-top: 14px;">
+        <i data-lucide="search" class="search-icon" style="width:16px;height:16px"></i>
+        <input type="text" id="topicSearch" placeholder="Поиск тем..." oninput="filterTopics(this.value)">
+    </div>
+    <div id="allTopics"></div>
+</div>
+
+<div id="cardsPage" class="page">
+    <div class="hero">
+        <h1>Карточки</h1>
+        <p>Нажми чтобы перевернуть</p>
+    </div>
+    <div id="cardContainer"></div>
+</div>
+
+<div id="quizPage" class="page">
+    <button class="back-btn" onclick="closeQuiz()">
+        <svg viewBox="0 0 12 20" fill="none"><path d="M10 2L2 10L10 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Назад
+    </button>
+    <div id="quizContainer" style="margin-top: 16px;"></div>
+</div>
+
+<div id="settingsPage" class="page">
+    <div class="hero">
+        <h1>Настройки</h1>
+    </div>
+    
+    <div class="theme-toggle" onclick="toggleTheme()">
+        <div>
+            <div style="font-weight: 600; font-size: 14px">Светлая тема</div>
+            <div style="font-size: 12px; color: rgba(255,255,255,0.4)">Включить светлый режим</div>
+        </div>
+        <div class="toggle-switch" id="themeToggle"></div>
+    </div>
+    
+    <div style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.04); border-radius: 14px; padding: 16px; margin-bottom: 10px;">
+        <h3 style="font-size: 11px; font-weight: 600; color: rgba(255,255,255,0.3); text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 12px;">Статистика</h3>
+        <div style="font-size: 13px; color: rgba(255,255,255,0.5); line-height: 1.8">
+            <div>Всего тестов: <strong id="settingsQuizzes" style="color: #FFFFFF">0</strong></div>
+            <div>Правильных ответов: <strong id="settingsCorrect" style="color: #FFFFFF">0</strong></div>
+            <div>Карточек изучено: <strong id="settingsCards" style="color: #FFFFFF">0</strong></div>
+            <div>Лучшая серия: <strong id="settingsStreak" style="color: #87FB89">0</strong> дней</div>
+        </div>
+    </div>
+    
+    <button class="quiz-btn secondary liquid-glass-btn" onclick="resetProgress()" style="margin-top: 16px;">Сбросить прогресс</button>
+</div>
+
+<div class="modal" id="topicModal">
+    <div class="modal-content" onclick="event.stopPropagation()">
+        <div class="modal-header">
+            <span class="modal-title" id="modalTitle">Тема</span>
+            <button class="modal-close" onclick="closeModal()">✕</button>
+        </div>
+        <div id="modalBody"></div>
+        <button class="quiz-btn primary" onclick="startTopicQuiz(currentModalTopic)">Начать тест</button>
+    </div>
+</div>
+
+<nav class="bottom-nav">
+    <div class="nav-item active" onclick="showPage('home')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+            <polyline points="9 22 9 12 15 12 15 22"/>
+        </svg>
+        <span>Главная</span>
+    </div>
+    <div class="nav-item" onclick="showPage('topics')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+        </svg>
+        <span>Темы</span>
+    </div>
+    <div class="nav-item" onclick="showPage('cards')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
+            <line x1="8" y1="21" x2="16" y2="21"/>
+            <line x1="12" y1="17" x2="12" y2="21"/>
+        </svg>
+        <span>Карточки</span>
+    </div>
+    <div class="nav-item" onclick="showPage('settings')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+        </svg>
+        <span>Настройки</span>
+    </div>
+</nav>
+
+<script>
+const TOPICS = [
+    {
+        id: 'complex', title: 'Комплексные числа', icon: 'sigma', color: '#FF2D55',
+        subtitle: 'Формы, действия, корни',
+        definitions: [
+            { name: 'Мнимая единица', text: '$i^2 = -1$' },
+            { name: 'Комплексное число', text: '$z = x + yi$, где $x, y$ — действительные' },
+            { name: 'Действительная часть', text: '$\\text{Re}(z) = x$' },
+            { name: 'Мнимая часть', text: '$\\text{Im}(z) = y$' },
+            { name: 'Сопряжённое', text: '$\\bar{z} = x - yi$' },
+            { name: 'Модуль', text: '$|z| = r = \\sqrt{x^2 + y^2}$' },
+            { name: 'Аргумент', text: '$\\arg z$ — угол $\\varphi$; $-\\pi < \\arg z \\leq \\pi$' },
+            { name: 'Тригонометрическая форма', text: '$z = r(\\cos\\varphi + i\\sin\\varphi)$' },
+            { name: 'Показательная форма', text: '$z = r \\cdot e^{i\\varphi}$' },
+        ],
+        formulas: [
+            { label: 'Степени i', latex: 'i^1 = i, \\; i^2 = -1, \\; i^3 = -i, \\; i^4 = 1 \\; \\text{(период 4)}' },
+            { label: 'Сложение', latex: '(a_1 + b_1 i) + (a_2 + b_2 i) = (a_1 + a_2) + (b_1 + b_2)i' },
+            { label: 'Умножение', latex: '(a_1 + b_1 i)(a_2 + b_2 i) = (a_1 a_2 - b_1 b_2) + (a_1 b_2 + a_2 b_1)i' },
+            { label: 'Формула Муавра', latex: 'z^n = r^n (\\cos(n\\varphi) + i\\sin(n\\varphi))' },
+            { label: 'Корень n-й степени', latex: '\\sqrt[n]{z} = \\sqrt[n]{r} [\\cos\\frac{\\varphi + 2k\\pi}{n} + i\\sin\\frac{\\varphi + 2k\\pi}{n}], \\; k=0..n-1' },
+        ],
+        cards: [
+            { term: 'Чему равен $i^4$?', answer: '$1$' },
+            { term: 'Формула Эйлера', answer: '$e^{i\\varphi} = \\cos\\varphi + i\\sin\\varphi$' },
+            { term: 'Модуль $z = 3+4i$', answer: '$|z| = 5$' },
+        ],
+        quiz: [
+            { q: 'Модуль $z = 3 + 4i$?', opts: ['5', '7', '12', '25'], correct: 0, expl: '$|z| = \\sqrt{9+16} = 5$' },
+            { q: 'Чему равно $i^5$?', opts: ['$i$', '$-1$', '$-i$', '$1$'], correct: 0, expl: '$i^5 = i^4 \\cdot i = 1 \\cdot i = i$' },
+            { q: 'Сопряжённое к $z = 2 - 3i$?', opts: ['$2 + 3i$', '$-2 + 3i$', '$-2 - 3i$', '$3 + 2i$'], correct: 0, expl: 'Меняем знак мнимой части' },
+            { q: 'Формула Муавра?', opts: ['$z^n = r^n(\\cos n\\varphi + i\\sin n\\varphi)$', '$z^n = n \\cdot z$', '$z^n = z \\cdot r^n$', '$z^n = (\\cos\\varphi)^n$'], correct: 0, expl: 'Формула Муавра для степени' },
+            { q: '$z = 5(\\cos\\frac{\\pi}{3} + i\\sin\\frac{\\pi}{3})$ — это?', opts: ['Тригонометрическая', 'Алгебраическая', 'Показательная', 'Полярная'], correct: 0, expl: 'Это тригонометрическая форма' },
+            { q: 'Сколько корней у $z^3 = 1$?', opts: ['3', '1', '2', 'Бесконечно'], correct: 0, expl: 'Уравнение $z^n = a$ имеет ровно $n$ корней' },
+            { q: 'Чему равен $|1+i|$?', opts: ['$\\sqrt{2}$', '1', '2', '$\\sqrt{3}$'], correct: 0, expl: '$|z| = \\sqrt{1+1} = \\sqrt{2}$' },
+            { q: '$i \\cdot i = $?', opts: ['$-1$', '$1$', '$i$', '$-i$'], correct: 0, expl: '$i^2 = -1$' },
+            { q: 'Показательная форма $z = re^{i\\varphi}$, если $r=2, \\varphi=\\pi$?', opts: ['$-2$', '$2$', '$2i$', '$-2i$'], correct: 0, expl: '$z = 2e^{i\\pi} = 2(-1) = -2$' },
+            { q: 'Сумма $z + \\bar{z}$?', opts: ['$2\\text{Re}(z)$', '$2\\text{Im}(z)$', '$|z|$', '0'], correct: 0, expl: '$z + \\bar{z} = 2x = 2\\text{Re}(z)$' },
+            { q: 'Произведение $z \\cdot \\bar{z}$?', opts: ['$|z|^2$', '$|z|$', '$z^2$', '$\\bar{z}^2$'], correct: 0, expl: '$z \\cdot \\bar{z} = x^2 + y^2 = |z|^2$' },
+            { q: 'Четверть для $z = -1 - i$?', opts: ['III', 'II', 'IV', 'I'], correct: 0, expl: 'Обе части отрицательны — III четверть' },
+        ]
+    },
+    {
+        id: 'matrices', title: 'Матрицы', icon: 'grid-3x3', color: '#FF9500',
+        subtitle: 'Определители, обратная матрица',
+        definitions: [
+            { name: 'Матрица $m \\times n$', text: 'Таблица $m$ строк и $n$ столбцов' },
+            { name: 'Главная диагональ', text: 'Элементы $a_{ij}$ где $i = j$' },
+            { name: 'След матрицы', text: '$\\text{tr}(A)$ — сумма диагонали' },
+            { name: 'Единичная $E$', text: 'Диагональная с 1 на диагонали' },
+            { name: 'Транспонированная $A^T$', text: 'Строки ↔ столбцы' },
+            { name: 'Минор $M_{ij}$', text: 'Определитель без $i$-строки и $j$-столбца' },
+            { name: 'Алгебраическое дополнение', text: '$A_{ij} = (-1)^{i+j} M_{ij}$' },
+            { name: 'Ранг $r(A)$', text: 'Наивысший порядок ненулевого минора' },
+        ],
+        formulas: [
+            { label: 'Определитель 2×2', latex: '\\det = a_{11}a_{22} - a_{12}a_{21}' },
+            { label: 'Определитель 3×3', latex: '\\det = a_{11}a_{22}a_{33} + a_{12}a_{23}a_{31} + a_{13}a_{21}a_{32} - a_{13}a_{22}a_{31} - a_{12}a_{21}a_{33} - a_{11}a_{23}a_{32}' },
+            { label: 'Обратная матрица', latex: 'A^{-1} = \\frac{1}{\\det A} (\\tilde{A})^T' },
+            { label: 'Разложение по строке', latex: '\\det A = \\sum_{k=1}^{n} a_{ik} A_{ik}' },
+        ],
+        cards: [
+            { term: '$\\det A = 0$ — матрица?', answer: 'Вырожденная (обратной нет)' },
+            { term: '$\\det A = \\det A^T$?', answer: 'Да, это свойство' },
+            { term: 'Ранг матрицы', answer: 'Наивысший порядок ненулевого минора' },
+        ],
+        quiz: [
+            { q: '$\\begin{vmatrix}3 & 5 \\\\ 1 & 2\\end{vmatrix} = $?', opts: ['1', '6', '11', '$-1$'], correct: 0, expl: '$3\\cdot 2 - 5\\cdot 1 = 1$' },
+            { q: 'Две одинаковые строки → $\\det$?', opts: ['0', '1', '$-1$', 'Не определён'], correct: 0, expl: 'Одинаковые строки = 0' },
+            { q: 'Обратная существует когда?', opts: ['$\\det A \\neq 0$', '$\\det A = 0$', 'A квадратная', 'A диагональная'], correct: 0, expl: '$A^{-1}$ существует если $\\det A \\neq 0$' },
+            { q: '$\\det(A^T) = $?', opts: ['$\\det A$', '$-\\det A$', '$1/\\det A$', '0'], correct: 0, expl: '$\\det A = \\det A^T$' },
+            { q: 'Что такое ранг?', opts: ['Наивысший порядок ненулевого минора', 'Сумма элементов', 'Количество строк', 'Произведение диагонали'], correct: 0, expl: 'Ранг = наивысший порядок ненулевого минора' },
+            { q: 'След матрицы — это?', opts: ['Сумма главной диагонали', 'Произведение элементов', 'Определитель', 'Количество нулей'], correct: 0, expl: '$\\text{tr}(A)$ — сумма элементов главной диагонали' },
+            { q: '$\\begin{vmatrix}2 & 0 \\\\ 0 & 3\\end{vmatrix} = $?', opts: ['6', '5', '0', '3'], correct: 0, expl: '$2 \\cdot 3 - 0 = 6$' },
+            { q: '$A \\cdot A^{-1} = $?', opts: ['$E$', '$A$', '$A^T$', '0'], correct: 0, expl: '$A \\cdot A^{-1} = E$ (единичная)' },
+            { q: 'При транспонировании $\\det$', opts: ['Не меняется', 'Меняет знак', 'Равен 0', 'Равен 1'], correct: 0, expl: '$\\det A = \\det A^T$' },
+            { q: 'Минор $M_{23}$ — вычеркиваем?', opts: ['2-ю строку, 3-й столбец', '3-ю строку, 2-й столбец', '2-ю строку и столбец', '3-ю строку и столбец'], correct: 0, expl: 'Минор $M_{ij}$ — без $i$-й строки и $j$-го столбца' },
+            { q: 'Диагональная матрица 3×3 с 2 на диагонали — $\\det$?', opts: ['8', '6', '2', '0'], correct: 0, expl: 'Произведение диагонали: $2 \\cdot 2 \\cdot 2 = 8$' },
+            { q: 'Умножение строки на $k$ → $\\det$', opts: ['Умножается на $k$', 'Не меняется', 'Делится на $k$', 'Равен 0'], correct: 0, expl: 'Общий множитель строки выносится из $\\det$' },
+        ]
+    },
+    {
+        id: 'vectors', title: 'Векторы', icon: 'move', color: '#34C759',
+        subtitle: 'Скалярное, векторное, смешанное',
+        definitions: [
+            { name: 'Вектор', text: 'Отрезок с направлением и длиной' },
+            { name: 'Модуль вектора', text: '$|\\vec{a}| = \\sqrt{x^2 + y^2 + z^2}$' },
+            { name: 'Коллинеарные', text: 'На одной или параллельных прямых' },
+            { name: 'Компланарные', text: 'В одной или параллельных плоскостях' },
+            { name: 'Скалярное произведение', text: '$\\vec{a} \\cdot \\vec{b} = |\\vec{a}||\\vec{b}|\\cos\\alpha$' },
+            { name: 'Векторное произведение', text: '$|\\vec{a} \\times \\vec{b}| = |\\vec{a}||\\vec{b}|\\sin\\alpha$' },
+            { name: 'Смешанное произведение', text: '$(\\vec{a} \\times \\vec{b}) \\cdot \\vec{c}$' },
+        ],
+        formulas: [
+            { label: 'Вектор $\\vec{AB}$', latex: '\\vec{AB} = \\{x_2-x_1; \\; y_2-y_1; \\; z_2-z_1\\}' },
+            { label: 'Скалярное', latex: '\\vec{a} \\cdot \\vec{b} = x_1 x_2 + y_1 y_2 + z_1 z_2' },
+            { label: 'Условие $\\perp$', latex: '\\vec{a} \\cdot \\vec{b} = 0' },
+            { label: 'Векторное', latex: '\\vec{a} \\times \\vec{b} = \\begin{vmatrix} \\vec{i} & \\vec{j} & \\vec{k} \\\\ x_1 & y_1 & z_1 \\\\ x_2 & y_2 & z_2 \\end{vmatrix}' },
+            { label: 'Площадь треугольника', latex: 'S = \\frac{1}{2}|\\vec{a} \\times \\vec{b}|' },
+            { label: 'Объём пирамиды', latex: 'V = \\frac{1}{6}|(\\vec{a}, \\vec{b}, \\vec{c})|' },
+        ],
+        cards: [
+            { term: 'Скалярное = 0 означает?', answer: 'Векторы перпендикулярны' },
+            { term: 'Векторное = 0 означает?', answer: 'Векторы коллинеарны (параллельны)' },
+            { term: 'Смешанное = 0 означает?', answer: 'Векторы компланарны' },
+        ],
+        quiz: [
+            { q: '$|\\vec{a}|$ для $\\{3; 4; 0\\}$?', opts: ['5', '7', '12', '25'], correct: 0, expl: '$\\sqrt{9+16} = 5$' },
+            { q: 'Векторы $\\perp$ если?', opts: ['Скалярное = 0', 'Векторное = 0', 'Смешанное = 0', 'Модули равны'], correct: 0, expl: '$\\vec{a} \\cdot \\vec{b} = 0$ — условие $\\perp$' },
+            { q: 'Площадь $\\triangle$ по векторам?', opts: ['$\\frac{1}{2}|\\vec{a} \\times \\vec{b}|$', '$|\\vec{a} \\times \\vec{b}|$', '$\\frac{1}{2}\\vec{a} \\cdot \\vec{b}$', '$|\\vec{a}||\\vec{b}|$'], correct: 0, expl: '$S = \\frac{1}{2}|\\vec{a} \\times \\vec{b}|$' },
+            { q: 'Компланарность — смешанное = ?', opts: ['0', '1', '$\\infty$', 'Не определено'], correct: 0, expl: '$(\\vec{a}, \\vec{b}, \\vec{c}) = 0$' },
+            { q: 'Объём пирамиды?', opts: ['$\\frac{1}{6}|(\\vec{a}, \\vec{b}, \\vec{c})|$', '$\\frac{1}{2}|...|$', '$|(\\vec{a}, \\vec{b}, \\vec{c})|$', '$\\frac{1}{3}|...|$'], correct: 0, expl: '$V = \\frac{1}{6}|\\text{смешанное}|$' },
+            { q: '$\\vec{AB}$ если $A(1;2;1), B(-1;5;1)$?', opts: ['$\\{-2; 3; 0\\}$', '$\\{2; -3; 0\\}$', '$\\{-2; -3; 0\\}$', '$\\{2; 3; 0\\}$'], correct: 0, expl: '$\\{-1-1; 5-2; 1-1\\} = \\{-2; 3; 0\\}$' },
+            { q: 'Коллинеарность векторов?', opts: ['$\\vec{a} \\times \\vec{b} = 0$', '$\\vec{a} \\cdot \\vec{b} = 0$', 'Смешанное = 0', 'Модули равны'], correct: 0, expl: 'Векторное = 0 → коллинеарны' },
+            { q: 'Направляющие косинусы в сумме?', opts: ['$\\cos^2\\alpha + \\cos^2\\beta + \\cos^2\\gamma = 1$', '0', '3', '$\\pi$'], correct: 0, expl: 'Сумма квадратов направляющих косинусов = 1' },
+            { q: 'Орт вектора — это?', opts: ['Единичный вектор того же направления', 'Нулевой вектор', 'Перпендикуляр', 'Противоположный'], correct: 0, expl: 'Орт = вектор / его модуль' },
+            { q: 'Скалярное $\\{1;2;0\\} \\cdot \\{3;4;0\\}$?', opts: ['11', '8', '12', '5'], correct: 0, expl: '$1\\cdot 3 + 2\\cdot 4 + 0 = 11$' },
+            { q: 'Векторное перпендикулярно?', opts: ['Обоим векторам', 'Первому', 'Второму', 'Никому'], correct: 0, expl: '$\\vec{a} \\times \\vec{b} \\perp$ обоим' },
+            { q: 'Длина орта $\\vec{a}^0$?', opts: ['1', '$|\\vec{a}|$', '0', '$\\frac{1}{|\\vec{a}|}$'], correct: 0, expl: 'Орт — единичный вектор, длина = 1' },
+        ]
+    },
+    {
+        id: 'geometry', title: 'Аналитическая геометрия', icon: 'triangle', color: '#5AC8FA',
+        subtitle: 'Прямые, плоскости, кривые',
+        definitions: [
+            { name: 'Угловой коэффициент', text: '$k = \\tan\\alpha$ — тангенс наклона к OX' },
+            { name: 'Нормальный вектор', text: '$\\vec{n} = (A, B, C)$ — $\\perp$ плоскости' },
+            { name: 'Направляющий вектор', text: '$\\vec{s} = (l, m, n)$ — параллелен прямой' },
+            { name: 'Эллипс', text: 'Сумма расстояний до фокусов постоянна' },
+            { name: 'Гипербола', text: 'Разность расстояний до фокусов постоянна' },
+            { name: 'Парабола', text: 'Равноотстоит от фокуса и директрисы' },
+        ],
+        formulas: [
+            { label: 'Прямая $y = kx + b$', latex: 'k — угловой коэффициент' },
+            { label: 'Параллельность', latex: 'k_1 = k_2' },
+            { label: 'Перпендикулярность', latex: 'k_1 \\cdot k_2 = -1' },
+            { label: 'Окружность', latex: '(x-a)^2 + (y-b)^2 = R^2' },
+            { label: 'Эллипс', latex: '\\frac{x^2}{a^2} + \\frac{y^2}{b^2} = 1' },
+            { label: 'Гипербола', latex: '\\frac{x^2}{a^2} - \\frac{y^2}{b^2} = 1' },
+            { label: 'Плоскость', latex: 'Ax + By + Cz + D = 0' },
+            { label: 'Расстояние до плоскости', latex: 'd = \\frac{|Ax_0+By_0+Cz_0+D|}{\\sqrt{A^2+B^2+C^2}}' },
+        ],
+        cards: [
+            { term: 'Прямые $\\perp$ если?', answer: '$k_1 \\cdot k_2 = -1$' },
+            { term: 'Прямые $\\parallel$ если?', answer: '$k_1 = k_2$' },
+            { term: 'Эксцентриситет эллипса?', answer: '$\\varepsilon = \\frac{c}{a} < 1$' },
+        ],
+        quiz: [
+            { q: 'Уравнение прямой с угловым коэффициентом?', opts: ['$y = kx + b$', '$Ax + By + C = 0$', '$\\frac{x}{a} + \\frac{y}{b} = 1$', '$\\frac{x-x_1}{x_2-x_1} = \\frac{y-y_1}{y_2-y_1}$'], correct: 0, expl: '$y = kx + b$' },
+            { q: '$\\perp$ прямых?', opts: ['$k_1 \\cdot k_2 = -1$', '$k_1 = k_2$', '$k_1 + k_2 = 0$', '$k_1 - k_2 = 1$'], correct: 0, expl: '$k_1 \\cdot k_2 = -1$' },
+            { q: 'Уравнение эллипса?', opts: ['$\\frac{x^2}{a^2} + \\frac{y^2}{b^2} = 1$', '$\\frac{x^2}{a^2} - \\frac{y^2}{b^2} = 1$', '$y^2 = 2px$', '$(x-a)^2 + (y-b)^2 = R^2$'], correct: 0, expl: 'Эллипс: сумма равна 1' },
+            { q: 'Расстояние от точки до плоскости?', opts: ['$\\frac{|Ax_0+By_0+Cz_0+D|}{\\sqrt{A^2+B^2+C^2}}$', '$|Ax_0+By_0+Cz_0+D|$', '$\\sqrt{...}$', '$Ax_0+By_0+Cz_0$'], correct: 0, expl: 'Делить на норму' },
+            { q: 'Каноническое уравнение прямой?', opts: ['$\\frac{x-x_0}{l} = \\frac{y-y_0}{m} = \\frac{z-z_0}{n}$', '$y = kx + b$', '$Ax+By+Cz+D=0$', '$\\frac{x}{a}+\\frac{y}{b}=1$'], correct: 0, expl: 'Через направляющий вектор' },
+            { q: 'Асимптоты гиперболы?', opts: ['$y = \\pm\\frac{b}{a}x$', '$y = \\pm\\frac{a}{b}x$', '$y = \\pm x$', '$x = \\pm a$'], correct: 0, expl: 'Асимптоты: $y = \\pm\\frac{b}{a}x$' },
+            { q: 'Эксцентриситет эллипса $\\varepsilon$', opts: ['$< 1$', '> 1', '= 1', '= 0'], correct: 0, expl: 'Для эллипса $\\varepsilon < 1$' },
+            { q: 'Парабола $y^2 = 2px$, фокус в?', opts: ['$(\\frac{p}{2}, 0)$', '$(p, 0)$', '$(0, \\frac{p}{2})$', '$(0, 0)$'], correct: 0, expl: '$F(\\frac{p}{2}, 0)$' },
+            { q: 'Гипербола — знак?', opts: ['Разность', 'Сумма', 'Произведение', 'Частное'], correct: 0, expl: 'Гипербола: разность расстояний' },
+            { q: 'Общее уравнение плоскости?', opts: ['$Ax + By + Cz + D = 0$', '$Ax + By = C$', '$Ax^2 + By^2 = 1$', '$\\vec{n} = (A, B, C)$'], correct: 0, expl: 'Общее: $Ax + By + Cz + D = 0$' },
+            { q: 'Угол между плоскостями?', opts: ['$\\cos\\varphi = \\frac{|A_1 A_2 + B_1 B_2 + C_1 C_2|}{|\\vec{n_1}||\\vec{n_2}|}$', 'Скалярное', 'Векторное', '$\\sin$'], correct: 0, expl: 'Через нормальные векторы' },
+            { q: 'Окружность с центром (2, 3), R = 5?', opts: ['$(x-2)^2 + (y-3)^2 = 25$', '$x^2 + y^2 = 25$', '$(x+2)^2 + (y+3)^2 = 5$', '$x^2 + y^2 = 5$'], correct: 0, expl: 'Смещение центра' },
+        ]
+    },
+    {
+        id: 'limits', title: 'Пределы', icon: 'infinity', color: '#AF52DE',
+        subtitle: 'Замечательные пределы',
+        definitions: [
+            { name: 'Предел функции', text: '$b = \\lim_{x \\to a} f(x)$' },
+            { name: 'Бесконечно малая', text: '$\\lim = 0$' },
+            { name: 'Бесконечно большая', text: '$\\lim = \\pm\\infty$' },
+            { name: 'Непрерывность', text: '$\\lim_{x \\to a} f(x) = f(a)$' },
+        ],
+        formulas: [
+            { label: '1-й замечательный', latex: '\\lim_{x \\to 0} \\frac{\\sin x}{x} = 1' },
+            { label: '2-й замечательный', latex: '\\lim_{x \\to \\infty} (1 + \\frac{1}{x})^x = e' },
+            { label: 'Форма $1^\\infty$', latex: '\\lim (1+x)^{1/x} = e' },
+            { label: 'Свойства', latex: '\\lim(f \\pm g) = \\lim f \\pm \\lim g' },
+        ],
+        cards: [
+            { term: '1-й замечательный предел?', answer: '$\\lim_{x \\to 0} \\frac{\\sin x}{x} = 1$' },
+            { term: '2-й замечательный предел?', answer: '$\\lim_{x \\to \\infty}(1+\\frac{1}{x})^x = e$' },
+            { term: 'Число $e \\approx$?', answer: '2.718' },
+        ],
+        quiz: [
+            { q: '1-й замечательный предел?', opts: ['$\\lim_{x \\to 0} \\frac{\\sin x}{x} = 1$', '$\\lim_{x \\to 0} \\frac{x}{\\sin x} = 1$', '$\\lim_{x \\to \\infty} \\frac{\\sin x}{x} = 1$', '$\\lim \\frac{\\cos x}{x} = 1$'], correct: 0, expl: 'Синус делить на икс' },
+            { q: '2-й замечательный = ?', opts: ['$e$', '$\\pi$', '$\\infty$', '1'], correct: 0, expl: '$e \\approx 2.718$' },
+            { q: 'Неопределённость $0/0$ раскрывается?', opts: ['Преобразованиями', 'Подстановкой', 'Производной', 'Ничем'], correct: 0, expl: 'Алгебраические преобразования' },
+            { q: '$\\lim_{x \\to 0} (1+x)^{1/x}$?', opts: ['$e$', '1', '0', '$\\infty$'], correct: 0, expl: 'Форма 2-го замечательного' },
+            { q: 'Непрерывность в точке $a$?', opts: ['$\\lim_{x \\to a} f(x) = f(a)$', '$f(a) = 0$', '$\\lim = 0$', '$f(a) = \\infty$'], correct: 0, expl: 'Предел = значение' },
+            { q: '$\\lim_{x \\to 0} \\frac{\\tan x}{x}$?', opts: ['1', '0', '$\\infty$', '$e$'], correct: 0, expl: '$\\tan x = \\frac{\\sin x}{\\cos x}$, $\\cos 0 = 1$' },
+            { q: '$\\lim_{x \\to \\infty} \\frac{1}{x}$?', opts: ['0', '1', '$\\infty$', '$e$'], correct: 0, expl: 'Обратное бесконечности → 0' },
+            { q: '$\\frac{\\infty}{\\infty}$ — это?', opts: ['Неопределённость', '1', '0', '$\\infty$'], correct: 0, expl: 'Нужно правило Лопиталя или преобразования' },
+            { q: '$\\lim_{x \\to 0} \\frac{1 - \\cos x}{x^2}$?', opts: ['$\\frac{1}{2}$', '1', '0', '$\\infty$'], correct: 0, expl: 'Через $1 - \\cos x = 2\\sin^2\\frac{x}{2}$' },
+            { q: 'Бесконечно малая — функция с пределом?', opts: ['0', '$\\infty$', '1', 'Не определено'], correct: 0, expl: '$\\lim = 0$' },
+            { q: '$\\lim_{x \\to 0} e^x$?', opts: ['1', '0', '$e$', '$\\infty$'], correct: 0, expl: '$e^0 = 1$' },
+            { q: '$\\lim_{x \\to \\infty} (1 + \\frac{2}{x})^x$?', opts: ['$e^2$', '$e$', '$2e$', '$e/2$'], correct: 0, expl: 'Замена $x \\to x/2$, получаем $e^2$' },
+        ]
+    },
+    {
+        id: 'derivative', title: 'Производная', icon: 'trending-up', color: '#FFCC00',
+        subtitle: 'Таблица, правила',
+        definitions: [
+            { name: 'Производная', text: "$f'(x_0) = \\lim_{\\Delta x \\to 0} \\frac{f(x_0+\\Delta x) - f(x_0)}{\\Delta x}$" },
+            { name: 'Дифференциал', text: '$df = f\'(x)dx$' },
+        ],
+        formulas: [
+            { label: 'Базовые', latex: "(C)' = 0, \\; (x)' = 1, \\; (x^n)' = nx^{n-1}" },
+            { label: 'Экспоненты', latex: "(e^x)' = e^x, \\; (a^x)' = a^x \\ln a" },
+            { label: 'Логарифмы', latex: "(\\ln x)' = \\frac{1}{x}" },
+            { label: 'Тригонометрия', latex: "(\\sin x)' = \\cos x, \\; (\\cos x)' = -\\sin x" },
+            { label: 'Произведение', latex: "(uv)' = u'v + uv'" },
+            { label: 'Частное', latex: "(\\frac{u}{v})' = \\frac{u'v - uv'}{v^2}" },
+            { label: 'Сложная функция', latex: "[f(u(x))]' = f'(u) \\cdot u'(x)" },
+            { label: 'Касательная', latex: "y = f(x_0) + f'(x_0)(x-x_0)" },
+        ],
+        cards: [
+            { term: '$(x^n)\'$ = ?', answer: '$nx^{n-1}$' },
+            { term: '$(e^x)\'$ = ?', answer: '$e^x$' },
+            { term: '$(\\sin x)\'$ = ?', answer: '$\\cos x$' },
+        ],
+        quiz: [
+            { q: "$(x^3)' = $?", opts: ['$3x^2$', '$x^2$', '$3x^3$', '$3x$'], correct: 0, expl: "$(x^n)' = nx^{n-1}$" },
+            { q: "$(\\sin x)' = $?", opts: ['$\\cos x$', '$\\sin x$', '$-\\cos x$', '$-\\sin x$'], correct: 0, expl: 'Производная синуса = косинус' },
+            { q: "$(e^x)' = $?", opts: ['$e^x$', '$e^{x-1}$', '$xe^x$', '1'], correct: 0, expl: 'Экспонента уникальна!' },
+            { q: "$(uv)' = $?", opts: ["$u'v + uv'$", "$u'v'$", "$u'v - uv'$", '$uv$'], correct: 0, expl: 'Правило Лейбница' },
+            { q: "$(\\ln x)' = $?", opts: ['$1/x$', '$x$', '$\\ln x$', '1'], correct: 0, expl: 'Обратный икс' },
+            { q: "$(\\tan x)' = $?", opts: ['$1/\\cos^2 x$', '$1/\\sin^2 x$', '$-1/\\cos^2 x$', '$\\cos x$'], correct: 0, expl: 'Секанс в квадрате' },
+            { q: "$(\\frac{u}{v})' = $?", opts: ['$\\frac{u\'v - uv\'}{v^2}$', '$\\frac{u\'v + uv\'}{v^2}$', '$\\frac{u\'v}{v^2}$', '$\\frac{u\'}{v}$'], correct: 0, expl: 'Частное: низ в квадрате' },
+            { q: "$(\\cos x)' = $?", opts: ['$-\\sin x$', '$\\sin x$', '$\\cos x$', '$-\\cos x$'], correct: 0, expl: 'Минус синус' },
+            { q: "$[f(g(x))]' = $?", opts: ["$f'(g) \\cdot g'(x)$", "$f'(x) \\cdot g'(x)$", "$f'(g)$", "$g'(f(x))$"], correct: 0, expl: 'Цепное правило' },
+            { q: "$(x^{-2})' = $?", opts: ['$-2x^{-3}$', '$-2x^{-1}$', '$-2x$', '$x^{-3}$'], correct: 0, expl: '$n = -2$, применяем формулу' },
+            { q: "$(\\sqrt{x})' = $?", opts: ['$\\frac{1}{2\\sqrt{x}}$', '$\\frac{1}{\\sqrt{x}}$', '$2\\sqrt{x}$', '$\\sqrt{x}$'], correct: 0, expl: '$x^{1/2} \\to \\frac{1}{2}x^{-1/2}$' },
+            { q: "$(a^x)' = $?", opts: ['$a^x \\ln a$', '$a^x$', '$x a^{x-1}$', '$\\ln a$'], correct: 0, expl: 'Производная показательной' },
+        ]
+    },
+    {
+        id: 'fnp', title: 'ФНП', icon: 'layers', color: '#FF3B30',
+        subtitle: 'Функции нескольких переменных',
+        definitions: [
+            { name: 'ФНП', text: '$z = f(x, y)$' },
+            { name: 'Частная производная', text: '$\\frac{\\partial z}{\\partial x}$ — по $x$ при фиксированном $y$' },
+            { name: 'Полный дифференциал', text: '$dz = \\frac{\\partial z}{\\partial x}dx + \\frac{\\partial z}{\\partial y}dy$' },
+            { name: 'Градиент', text: '$\\nabla z = (\\frac{\\partial z}{\\partial x}; \\frac{\\partial z}{\\partial y})$' },
+            { name: 'Производная по направлению', text: '$\\frac{\\partial z}{\\partial l} = \\nabla z \\cdot \\vec{e}$' },
+        ],
+        formulas: [
+            { label: 'Частная $\\frac{\\partial z}{\\partial x}$', latex: '\\lim_{\\Delta x \\to 0} \\frac{f(x+\\Delta x, y) - f(x,y)}{\\Delta x}' },
+            { label: 'Полный дифференциал', latex: 'dz = \\frac{\\partial z}{\\partial x} dx + \\frac{\\partial z}{\\partial y} dy' },
+            { label: 'Экстремум необходимое', latex: '\\frac{\\partial z}{\\partial x} = 0, \\; \\frac{\\partial z}{\\partial y} = 0' },
+            { label: 'Экстремум достаточное', latex: '\\Delta = z_{xx} \\cdot z_{yy} - (z_{xy})^2' },
+            { label: 'Метод Лагранжа', latex: '\\Phi = f(x,y) + \\lambda g(x,y)' },
+        ],
+        cards: [
+            { term: 'Градиент указывает?', answer: 'Направление максимального возрастания' },
+            { term: '$\\Delta > 0, z_{xx} > 0$?', answer: 'Минимум' },
+            { term: '$\\Delta < 0$?', answer: 'Нет экстремума (седловая)' },
+        ],
+        quiz: [
+            { q: 'Частная $\\partial z / \\partial x$ — это?', opts: ['По $x$ при фиксированном $y$', 'По $y$ при фиксированном $x$', 'Полная производная', 'По направлению'], correct: 0, expl: 'Один аргумент меняется' },
+            { q: '$dz = $?', opts: ['$\\frac{\\partial z}{\\partial x}dx + \\frac{\\partial z}{\\partial y}dy$', '$\\frac{\\partial z}{\\partial x}dx$', '$\\frac{\\partial z}{\\partial y}dy$', '$\\frac{\\partial z}{\\partial x} + \\frac{\\partial z}{\\partial y}$'], correct: 0, expl: 'Сумма частных дифференциалов' },
+            { q: 'Градиент указывает направление?', opts: ['Максимального возрастания', 'Убывания', 'Перпендикуляра', 'Нуля'], correct: 0, expl: '$\\nabla z$ — макс. рост' },
+            { q: 'Необходимое условие экстремума?', opts: ['$\\frac{\\partial z}{\\partial x} = 0, \\frac{\\partial z}{\\partial y} = 0$', '$\\frac{\\partial^2 z}{\\partial x^2} > 0$', '$\\Delta > 0$', '$z_{xx} > 0$'], correct: 0, expl: 'Частные = 0' },
+            { q: '$\\Delta < 0$ означает?', opts: ['Нет экстремума', 'Минимум', 'Максимум', 'Нужно больше данных'], correct: 0, expl: 'Седловая точка' },
+            { q: 'Метод Лагранжа для?', opts: ['Условного экстремума', 'Безусловного экстремума', 'Интеграла', 'Предела'], correct: 0, expl: 'С ограничением $g(x,y) = 0$' },
+            { q: '$z = x^2 + y^2$. $\\frac{\\partial z}{\\partial x} = $?', opts: ['$2x$', '$2y$', '$2x + 2y$', '$x^2$'], correct: 0, expl: 'Дифференцируем только по $x$' },
+            { q: 'Линия уровня — множество где?', opts: ['$f(x,y) = C$', '$f(x,y) = 0$', '$x = y$', '$z = 0$'], correct: 0, expl: 'Постоянное значение функции' },
+            { q: '$\\Delta > 0, z_{xx} < 0$?', opts: ['Максимум', 'Минимум', 'Нет экстремума', 'Седловая'], correct: 0, expl: '$\\Delta > 0$ есть экстремум, $z_{xx} < 0$ → макс' },
+            { q: 'Производная по направлению?', opts: ['$\\nabla z \\cdot \\vec{e}$', '$\\nabla z$', '$\\vec{e}$', '$|\\nabla z|$'], correct: 0, expl: 'Скалярное градиента и единичного вектора' },
+            { q: 'Градиент функции $z = xy$', opts: ['$(y, x)$', '$(x, y)$', '$(1, 1)$', '$(xy, xy)$'], correct: 0, expl: '$\\frac{\\partial z}{\\partial x} = y$, $\\frac{\\partial z}{\\partial y} = x$' },
+            { q: 'Полный дифференциал — это?', opts: ['Линейное приближение приращения', 'Точное приращение', 'Вторая производная', 'Интеграл'], correct: 0, expl: 'Линеаризация изменения функции' },
+        ]
+    }
+];
+
+let state = {
+    theme: 'dark',
+    streak: 0,
+    lastDate: null,
+    quizzes: 0,
+    correct: 0,
+    cards: 0,
+    topicProgress: {}
+};
+
+let currentQuiz = null;
+let currentQuizIdx = 0;
+let currentQuizCorrect = 0;
+let currentCards = null;
+let currentCardIdx = 0;
+let currentModalTopic = null;
+let isMarathon = false;
+let marathonTopics = [];
+let marathonIdx = 0;
+let marathonTotal = 0;
+let marathonCorrect = 0;
+
+function loadState() {
+    try {
+        const s = JSON.parse(localStorage.getItem('math_app_state'));
+        if (s) state = { ...state, ...s };
+    } catch (e) {}
+    
+    const today = new Date().toDateString();
+    if (state.lastDate !== today) {
+        const yesterday = new Date();
+        yesterday.setDate(yesterday.getDate() - 1);
+        if (state.lastDate === yesterday.toDateString()) {
+            state.streak++;
+        } else if (state.lastDate !== today) {
+            state.streak = 1;
+        }
+        state.lastDate = today;
+        saveState();
+    }
+}
+
+function saveState() {
+    localStorage.setItem('math_app_state', JSON.stringify(state));
+}
+
+function applyTheme() {
+    if (state.theme === 'light') {
+        document.documentElement.classList.add('light-mode');
+        document.documentElement.classList.remove('dark');
+        document.getElementById('themeToggle')?.classList.add('active');
+    } else {
+        document.documentElement.classList.remove('light-mode');
+        document.documentElement.classList.add('dark');
+        document.getElementById('themeToggle')?.classList.remove('active');
+    }
+}
+
+function toggleTheme() {
+    state.theme = state.theme === 'dark' ? 'light' : 'dark';
+    saveState();
+    applyTheme();
+}
+
+function showPage(pageId) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById(pageId + 'Page').classList.add('active');
+    
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+    document.querySelector(`.nav-item[onclick="showPage('${pageId}')"]`)?.classList.add('active');
+    
+    if (pageId === 'home') renderHome();
+    if (pageId === 'topics') renderAllTopics();
+    if (pageId === 'cards') renderCards();
+    if (pageId === 'settings') renderSettings();
+    
+    if (window.lucide) lucide.createIcons();
+    window.scrollTo(0, 0);
+}
+
+function renderHome() {
+    const container = document.getElementById('topicCards');
+    container.innerHTML = TOPICS.map((t, i) => {
+        const prog = state.topicProgress[t.id] || 0;
+        let badge = '', badgeText = 'Новое';
+        if (prog >= 80) { badge = 'complete'; badgeText = '✓'; }
+        else if (prog > 0) { badge = 'partial'; badgeText = prog + '%'; }
+        
+        return `
+            <div class="topic-card animate-in" style="animation-delay: ${i * 0.03}s" onclick="openTopic('${t.id}')">
+                <div class="topic-icon" style="background: ${t.color}15; color: ${t.color}"><i data-lucide="${t.icon}" style="width:20px;height:20px"></i></div>
+                <div class="topic-info">
+                    <h3>${t.title}</h3>
+                    <p>${t.subtitle}</p>
+                </div>
+                <span class="topic-badge ${badge}">${badgeText}</span>
+            </div>
+        `;
+    }).join('');
+    
+    if (window.lucide) lucide.createIcons();
+}
+
+function renderAllTopics(filter = '') {
+    const container = document.getElementById('allTopics');
+    const lowerFilter = filter.toLowerCase();
+    
+    const filteredTopics = lowerFilter
+        ? TOPICS.filter(t =>
+            t.title.toLowerCase().includes(lowerFilter) ||
+            t.subtitle.toLowerCase().includes(lowerFilter)
+        )
+        : TOPICS;
+    
+    container.innerHTML = filteredTopics.length
+        ? filteredTopics.map(t => {
+            const prog = state.topicProgress[t.id] || 0;
+            let badge = '', badgeText = 'Новое';
+            if (prog >= 80) { badge = 'complete'; badgeText = '✓'; }
+            else if (prog > 0) { badge = 'partial'; badgeText = prog + '%'; }
+            
+            return `
+                <div class="topic-card" onclick="openTopic('${t.id}')">
+                    <div class="topic-icon" style="background: ${t.color}15; color: ${t.color}"><i data-lucide="${t.icon}" style="width:20px;height:20px"></i></div>
+                    <div class="topic-info">
+                        <h3>${t.title}</h3>
+                        <p>${t.subtitle}</p>
+                    </div>
+                    <span class="topic-badge ${badge}">${badgeText}</span>
+                </div>
+            `;
+        }).join('')
+        : `<div style="text-align:center;padding:40px 20px;color:rgba(255,255,255,0.3);">
+            <p style="font-size:14px;font-weight:500;">Ничего не найдено</p>
+           </div>`;
+    
+    if (window.lucide) lucide.createIcons();
+}
+
+function filterTopics(value) {
+    renderAllTopics(value);
+}
+
+function renderCards() {
+    const allCards = TOPICS.flatMap(t => t.cards.map(c => ({ ...c, topic: t.title })));
+    currentCards = shuffleArray(allCards);
+    currentCardIdx = 0;
+    showCard();
+}
+
+function showCard() {
+    if (!currentCards || currentCardIdx >= currentCards.length) {
+        renderCards();
+        return;
+    }
+    
+    const card = currentCards[currentCardIdx];
+    const container = document.getElementById('cardContainer');
+    
+    container.innerHTML = `
+        <div class="flashcard" onclick="flipCard(this)">
+            <div class="flashcard-inner">
+                <div class="flashcard-front">
+                    <div class="flashcard-term">${card.term}</div>
+                    <div class="flashcard-hint">Нажми для ответа</div>
+                </div>
+                <div class="flashcard-back">
+                    <div class="flashcard-answer">${card.answer}</div>
+                </div>
+            </div>
+        </div>
+        <div class="progress-dots">
+            ${currentCards.map((_, i) => `
+                <div class="progress-dot ${i === currentCardIdx ? 'current' : ''} ${i < currentCardIdx ? 'done' : ''}"></div>
+            `).join('')}
+        </div>
+        <div class="card-counter">${currentCardIdx + 1} / ${currentCards.length}</div>
+        <div class="flashcard-nav">
+            <button class="flashcard-btn fail liquid-glass-btn" onclick="cardResult(false)">✕</button>
+            <button class="flashcard-btn success liquid-glass-btn" onclick="cardResult(true)">✓</button>
+        </div>
+    `;
+    
+    if (window.MathJax?.typesetPromise) {
+        MathJax.typesetPromise([container]).catch(() => {});
+    }
+}
+
+function flipCard(el) {
+    el.classList.toggle('flipped');
+}
+
+function cardResult(success) {
+    if (success) state.cards++;
+    saveState();
+    currentCardIdx++;
+    showCard();
+}
+
+function openTopic(topicId) {
+    const topic = TOPICS.find(t => t.id === topicId);
+    if (!topic) return;
+    currentModalTopic = topicId;
+    
+    document.getElementById('modalTitle').textContent = topic.title;
+    document.getElementById('modalBody').innerHTML = `
+        <h4 style="margin: 16px 0 8px; color: var(--text-secondary); font-size: 13px; text-transform: uppercase; letter-spacing: 1px">Определения</h4>
+        ${topic.definitions.map(d => `
+            <div class="def-item">
+                <div class="def-name">${d.name}</div>
+                <div class="def-text">${d.text}</div>
+            </div>
+        `).join('')}
+        
+        <h4 style="margin: 24px 0 8px; color: var(--text-secondary); font-size: 13px; text-transform: uppercase; letter-spacing: 1px">Формулы</h4>
+        ${topic.formulas.map(f => `
+            <div class="formula-item">
+                <div class="formula-label">${f.label}</div>
+                <div class="formula-body">$$${f.latex}$$</div>
+            </div>
+        `).join('')}
+    `;
+    
+    document.getElementById('topicModal').classList.add('active');
+    
+    if (window.MathJax?.typesetPromise) {
+        MathJax.typesetPromise([document.getElementById('modalBody')]).catch(() => {});
+    }
+}
+
+function closeModal() {
+    document.getElementById('topicModal').classList.remove('active');
+}
+
+function startTopicQuiz(topicId) {
+    closeModal();
+    const topic = TOPICS.find(t => t.id === topicId);
+    if (!topic) return;
+    
+    isMarathon = false;
+    currentQuiz = shuffleArray([...topic.quiz]).slice(0, 10);
+    currentQuizIdx = 0;
+    currentQuizCorrect = 0;
+    
+    showPage('quiz');
+    showQuizQuestion();
+}
+
+function startMarathon() {
+    isMarathon = true;
+    marathonTopics = shuffleArray([...TOPICS]);
+    marathonIdx = 0;
+    marathonTotal = 0;
+    marathonCorrect = 0;
+    
+    nextMarathonTopic();
+}
+
+function nextMarathonTopic() {
+    if (marathonIdx >= marathonTopics.length) {
+        showMarathonResult();
+        return;
+    }
+    
+    const topic = marathonTopics[marathonIdx];
+    currentQuiz = shuffleArray([...topic.quiz]).slice(0, 5);
+    currentQuizIdx = 0;
+    currentQuizCorrect = 0;
+    
+    showPage('quiz');
+    showQuizQuestion();
+}
+
+function showQuizQuestion() {
+    if (!currentQuiz || currentQuizIdx >= currentQuiz.length) {
+        if (isMarathon) {
+            marathonTotal += currentQuiz.length;
+            marathonCorrect += currentQuizCorrect;
+            marathonIdx++;
+            nextMarathonTopic();
+            return;
+        }
+        showQuizResult();
+        return;
+    }
+    
+    const q = currentQuiz[currentQuizIdx];
+    const letters = ['А', 'Б', 'В', 'Г'];
+    
+    document.getElementById('quizContainer').innerHTML = `
+        <div class="quiz-progress">
+            <span>Вопрос ${currentQuizIdx + 1} из ${currentQuiz.length}</span>
+            <span>Правильных: ${currentQuizCorrect}</span>
+        </div>
+        <div style="margin-bottom: 16px; padding: 16px; background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.04); border-radius: 14px;">
+            <p style="font-size: 15px; font-weight: 500; color: #FFFFFF">${q.q}</p>
+        </div>
+        <div id="quizOptions">
+            ${q.opts.map((opt, i) => `
+                <button class="quiz-option" onclick="selectQuizOption(${i})">
+                    <span class="option-letter">${letters[i]}</span>
+                    <span>${opt}</span>
+                </button>
+            `).join('')}
+        </div>
+        <div id="quizFeedback" style="margin-top: 14px; padding: 12px; border-radius: 10px; display: none; background: rgba(255,255,255,0.02); color: rgba(255,255,255,0.6); font-size: 13px;"></div>
+        <button class="quiz-btn primary" id="quizNextBtn" onclick="nextQuizQuestion()" disabled style="display: none;">Далее</button>
+    `;
+    
+    if (window.MathJax?.typesetPromise) {
+        MathJax.typesetPromise([document.getElementById('quizContainer')]).catch(() => {});
+    }
+}
+
+let selectedOptIdx = -1;
+
+function selectQuizOption(idx) {
+    selectedOptIdx = idx;
+    const q = currentQuiz[currentQuizIdx];
+    const isCorrect = idx === q.correct;
+    
+    const options = document.querySelectorAll('.quiz-option');
+    options.forEach((btn, i) => {
+        btn.style.pointerEvents = 'none';
+        btn.classList.remove('selected');
+        
+        if (i === idx) {
+            if (isCorrect) {
+                btn.classList.add('correct');
+            } else {
+                btn.classList.add('wrong');
+            }
+        }
+        
+        if (i === q.correct && !isCorrect) {
+            btn.classList.add('show-correct');
+        }
+    });
+    
+    if (isCorrect) currentQuizCorrect++;
+    
+    const feedback = document.getElementById('quizFeedback');
+    feedback.style.display = 'block';
+    feedback.style.background = isCorrect ? 'rgba(135,251,137,0.08)' : 'rgba(255,59,48,0.08)';
+    feedback.style.color = isCorrect ? '#87FB89' : '#FF3B30';
+    feedback.style.border = `1px solid ${isCorrect ? 'rgba(135,251,137,0.2)' : 'rgba(255,59,48,0.2)'}`;
+    feedback.style.borderRadius = '10px';
+    feedback.innerHTML = (isCorrect ? '✓ ' : '✕ ') + q.expl;
+    
+    document.getElementById('quizNextBtn').style.display = 'block';
+    document.getElementById('quizNextBtn').disabled = false;
+    document.getElementById('quizNextBtn').textContent = currentQuizIdx < currentQuiz.length - 1 ? 'Далее' : (isMarathon ? 'Следующая тема' : 'Результат');
+    
+    if (window.MathJax?.typesetPromise) {
+        MathJax.typesetPromise([feedback]).catch(() => {});
+    }
+}
+
+function nextQuizQuestion() {
+    currentQuizIdx++;
+    showQuizQuestion();
+}
+
+function showQuizResult() {
+    state.quizzes++;
+    state.correct += currentQuizCorrect;
+    
+    const topicId = currentQuiz ? TOPICS.find(t => t.quiz.includes(currentQuiz[0]))?.id : null;
+    if (topicId) {
+        state.topicProgress[topicId] = Math.round((currentQuizCorrect / currentQuiz.length) * 100);
+    }
+    saveState();
+    
+    const pct = Math.round((currentQuizCorrect / currentQuiz.length) * 100);
+    let grade = 'bad', msg = 'Нужно подучить';
+    if (pct >= 80) { grade = 'excellent'; msg = 'Отлично!'; }
+    else if (pct >= 50) { grade = 'good'; msg = 'Неплохо'; }
+    
+    document.getElementById('quizContainer').innerHTML = `
+        <div class="score-circle ${grade}">
+            ${pct}%
+            <small>${currentQuizCorrect}/${currentQuiz.length}</small>
+        </div>
+        <div style="text-align: center; margin-bottom: 14px;">
+            <div style="font-size: 18px; font-weight: 700; color: #FFFFFF">${msg}</div>
+        </div>
+        <button class="quiz-btn primary" onclick="showPage('home')">На главную</button>
+    `;
+}
+
+function showMarathonResult() {
+    state.quizzes += TOPICS.length;
+    state.correct += marathonCorrect;
+    TOPICS.forEach(t => state.topicProgress[t.id] = 100);
+    saveState();
+    
+    const pct = Math.round((marathonCorrect / marathonTotal) * 100);
+    let grade = 'bad', msg = 'Нужно подучить';
+    if (pct >= 80) { grade = 'excellent'; msg = 'Отлично!'; }
+    else if (pct >= 50) { grade = 'good'; msg = 'Неплохо'; }
+    
+    document.getElementById('quizContainer').innerHTML = `
+        <div class="score-circle ${grade}">
+            ${pct}%
+            <small>${marathonCorrect}/${marathonTotal}</small>
+        </div>
+        <div style="text-align: center; margin-bottom: 14px;">
+            <div style="font-size: 18px; font-weight: 700; color: #FFFFFF">${msg}</div>
+            <div style="font-size: 13px; color: rgba(255,255,255,0.4); margin-top: 4px">Марафон завершён!</div>
+        </div>
+        <button class="quiz-btn primary" onclick="showPage('home')">На главную</button>
+    `;
+}
+
+function closeQuiz() {
+    showPage('home');
+}
+
+function renderSettings() {
+    document.getElementById('settingsQuizzes').textContent = state.quizzes;
+    document.getElementById('settingsCorrect').textContent = state.correct;
+    document.getElementById('settingsCards').textContent = state.cards;
+    document.getElementById('settingsStreak').textContent = state.streak;
+}
+
+function resetProgress() {
+    if (confirm('Сбросить весь прогресс?')) {
+        state = { theme: state.theme, streak: 1, lastDate: new Date().toDateString(), quizzes: 0, correct: 0, cards: 0, topicProgress: {} };
+        saveState();
+        renderSettings();
+        renderHome();
+    }
+}
+
+function shuffleArray(arr) {
+    for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+}
+
+document.getElementById('topicModal').addEventListener('click', closeModal);
+
+loadState();
+applyTheme();
+renderHome();
+if (window.lucide) lucide.createIcons();
+
+if (window.Telegram?.WebApp) {
+    const tg = Telegram.WebApp;
+    tg.ready();
+    tg.expand();
+    tg.setHeaderColor('#050505');
+    tg.setBackgroundColor('#050505');
+    tg.enableClosingConfirmation();
+}
+</script>
+
+</body>
+</html>
